@@ -469,6 +469,12 @@ async function runWakeUp() {
   console.log("开始自动唤醒");
   console.log("==========================\n");
 
+  // 推送总开关：false 时整条链路静默，不调 AI、不写日记、不发推送
+  if (process.env.PUSH_ENABLED === 'false') {
+    console.log("\nPUSH_ENABLED=false，唤醒链路已关闭，本轮跳过\n");
+    return;
+  }
+
   const messages = loadTimelineMessages();
   if (!messages) return;
 
